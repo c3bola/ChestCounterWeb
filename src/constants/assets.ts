@@ -1,6 +1,7 @@
 const imagePath = `${import.meta.env.BASE_URL}assets/image/`
 const dataPath = `${import.meta.env.BASE_URL}assets/data/`
 
+/** Public static resources; files are served from `public/assets` at the configured Vite base path. */
 export const assets = {
   background: `${imagePath}background.webp`,
   blueLineTop: `${imagePath}blue-line-top.webp`,

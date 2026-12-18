@@ -11,6 +11,7 @@ const categoryLabels: Record<string, string> = {
   unclassified: 'Não classificado',
 }
 
+/** Converts a known API category to its display label, with a readable fallback for new values. */
 export function containerCategoryLabel(category: string): string {
   return categoryLabels[category] ?? category.replace(/[_-]+/g, ' ')
 }

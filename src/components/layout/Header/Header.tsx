@@ -1,6 +1,6 @@
 import { BarChart3, Home, Menu, Search, Trophy, Users, X } from 'lucide-react'
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Button } from '../../common/Button/Button'
 import { Brand } from '../Brand/Brand'
 import { Container } from '../Container/Container'
@@ -13,6 +13,12 @@ const links = [
 ]
 
 export function Header() {
+  const location = useLocation()
+
+  return <HeaderContent key={location.pathname} />
+}
+
+function HeaderContent() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -43,6 +49,14 @@ export function Header() {
           </a>
         </nav>
       </Container>
+      {menuOpen && (
+        <button
+          className="menu-backdrop"
+          type="button"
+          aria-label="Fechar menu"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
     </header>
   )
 }

@@ -135,6 +135,7 @@ function SectionHeading({
     </header>
   )
 }
+/** Presents the independently loaded analytics sections for one player profile. */
 export function PlayerDetailsPage() {
   const { id: idParam } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -167,6 +168,7 @@ export function PlayerDetailsPage() {
     setSearchParams(next, { replace: true })
   }, [validPlayerId, requestedSkinId, searchParams, setSearchParams, skin.data])
 
+  /** Uses the native share sheet when available and falls back to copying the profile URL. */
   async function shareProfile() {
     const url = window.location.href
     try {
@@ -425,8 +427,14 @@ export function PlayerDetailsPage() {
               <SectionState query={treasures} emptyMessage="Não há eventos de tesouro atribuídos diretamente a este jogador." loadingFallback={<ProfileSectionSkeleton kind="table" />}>
                 {treasures.data && treasures.data.items.length > 0 ? (
                   <>
-                    <div className="profile-table-wrap">
-                      <table className="profile-table">
+                    <p className="profile-table-scroll-hint">Deslize horizontalmente para ver todas as colunas.</p>
+                    <div
+                      className="profile-table-wrap profile-treasure-table-wrap"
+                      role="region"
+                      aria-label="Tabela de eventos de tesouro"
+                      tabIndex={0}
+                    >
+                      <table className="profile-table profile-treasure-table">
                         <thead><tr><th>Partida</th><th>Data</th><th>Item / ID observado</th><th>Origem informada</th><th>Momento</th><th>Classificação</th></tr></thead>
                         <tbody>
                           {treasures.data.items.map((event) => (

@@ -5,6 +5,7 @@ import { resolvePlayerSkin } from '../api/playerSkins'
 const playerSkinQueryKey = (playerId: number, preferredSkinId?: string | null) =>
   ['player-skin', playerId, preferredSkinId ?? null] as const
 
+/** Loads a player's assigned skin and synchronizes preferred URL selections into the default cache entry. */
 export function usePlayerSkin(playerId: number, preferredSkinId?: string | null) {
   const queryClient = useQueryClient()
   const query = useQuery({

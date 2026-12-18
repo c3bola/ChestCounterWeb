@@ -34,7 +34,7 @@ export function Footer() {
 
         <div className="footer-column">
           <h2>Comunidade</h2>
-          {/* Links aplicados nas redes sociais */}
+          {/* Community social media links. */}
           <ul className="footer-social">
             <li>
               <a href="https://x.com/Embananeiro" target="_blank" rel="noopener noreferrer">

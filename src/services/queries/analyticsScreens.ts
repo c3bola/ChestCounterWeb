@@ -7,6 +7,7 @@ import {
 
 const pageSize = 10
 
+/** Loads cached aggregate statistics; failures are surfaced to the screen without automatic retries. */
 export function useAnalyticsScreenStatistics() {
   return useQuery({
     queryKey: ['analytics', 'screen', 'statistics'],
@@ -17,6 +18,7 @@ export function useAnalyticsScreenStatistics() {
   })
 }
 
+/** Loads filtered player pages and retains the previous page while the next request resolves. */
 export function useAnalyticsScreenPlayers(options: {
   screen: 'players' | 'ranking'
   search: string

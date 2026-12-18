@@ -1,24 +1,41 @@
 # Contador de Baús
 
-Aplicação React e TypeScript para a comunidade Fortnite Brasil. O Dashboard, rankings, estatísticas e páginas de jogadores consomem dados observados disponibilizados pela API FNBR.
+Aplicação React e TypeScript para a comunidade Fortnite Brasil. Dashboard, rankings, estatísticas e perfis de jogadores exibem dados observados fornecidos pela API FNBR.
 
-## Desenvolvimento
+## Stack
+
+- React 19, TypeScript 7 e Vite 8
+- React Router para navegação
+- TanStack Query para consultas e cache
+- Tailwind CSS 4 e CSS do projeto
+
+## Organização
+
+- `src/app`: composição da aplicação, providers e rotas
+- `src/features`: páginas e componentes específicos de cada funcionalidade
+- `src/components`: componentes compartilhados de layout, interface e exibição de dados
+- `src/services/api`: transporte HTTP e decodificadores por domínio
+- `src/services/queries`: hooks de consulta e configuração de cache
+- `src/constants`, `src/utils` e `src/styles`: recursos compartilhados, formatadores e estilos
+- `public/assets`: imagens, fontes e catálogo de cosméticos carregados em tempo de execução
+
+Mantenha regras específicas junto à funcionalidade correspondente. Componentes compartilhados não devem depender de uma feature.
+
+## Desenvolvimento e validação
 
 ```sh
+npm install
 npm run dev
+npm run lint
+npm test
 npm run build
+npm run preview
 ```
 
-O código é organizado por funcionalidade em `src/features`. O layout, os componentes reutilizáveis, as rotas e os providers ficam em `src/components` e `src/app`. Os recursos gráficos públicos são referenciados em `src/constants/assets.ts`.
+## API e publicação
 
-A fonte de títulos é local; Roboto é carregada pelo Google Fonts, com fontes de sistema como alternativa. Os avatares do Dashboard reutilizam imagens ilustrativas disponíveis no projeto.
+Configure `VITE_API_BASE_URL` para substituir a URL padrão `https://api.fortcards.me/api/v1/`. Os endpoints públicos não enviam token de autenticação. Consulte o contrato OpenAPI vigente da FNBR API para schemas e disponibilidade; `reference/openapi.yaml`, se presente, pode não refletir as rotas mais recentes.
 
-O roteamento usa a History API. Em produção, configure o servidor para encaminhar rotas desconhecidas a `index.html`, preservando o acesso direto aos arquivos existentes. Para hospedar em um subdiretório, configure também a opção `base` do Vite.
+O Dashboard consulta `/analytics/screens/home`; as telas de ranking, jogadores e estatísticas usam `/analytics/screens/*`. Os perfis consultam `/analytics/players/{player_id}/summary`, `/history`, `/teammates` e `/treasures`. As três últimas seções são paginadas, e cada uma carrega e apresenta erros de forma independente. Métricas nulas permanecem indisponíveis; interações observadas não equivalem necessariamente a baús abertos.
 
-## API
-
-Configure `VITE_API_BASE_URL` com a URL base da API. Na ausência dessa variável, a aplicação usa `https://api.fortcards.me/api/v1/`. As consultas do Dashboard usam `GET /analytics/screens/home`; as telas de jogadores e estatísticas usam os endpoints `/analytics/screens/*`.
-
-O perfil público consulta `GET /analytics/players/{player_id}/summary`, `/history`, `/teammates` e `/treasures`. Histórico, companheiros e eventos de tesouro usam paginação (`page`, `page_size`); cada seção carrega e trata erros independentemente. A API pode retornar métricas nulas ou dados sem classificação. Interações de contêiner não são necessariamente baús abertos, e eventos de tesouro não são classificados como recompensas.
-
-As rotas públicas de Analytics não enviam tokens. Consulte o contrato OpenAPI atualizado do projeto FNBR API para parâmetros, schemas e disponibilidade; `reference/openapi.yaml` neste repositório pode não refletir as rotas mais recentes.
+O roteamento usa a History API. Configure o servidor de produção para encaminhar rotas desconhecidas a `index.html`, preservando o acesso direto aos arquivos existentes. Para publicar em um subdiretório, configure também `base` no Vite. O catálogo usado para resolver avatares é servido de `public/assets/data/cosmetics.json`.

@@ -1,10 +1,13 @@
+import { requestJson } from './client/apiClient'
+
+/** Aggregate counts returned by analytics screen endpoints. */
 export type AnalyticsScreenTotals = {
   identified_players: number
   matches_recorded: number
   container_interactions_observed: number
   treasure_events_observed: number
 }
-
+/** Player ranking row; interaction counts are observed events, not confirmed chest openings. */
 export type AnalyticsScreenPlayer = {
   position: number
   player_id: number
@@ -19,6 +22,7 @@ export type AnalyticsHomeEventType =
   | 'treasure_event'
   | 'prize_handler_grant'
 
+/** A recent event reported by the observation API. */
 export type AnalyticsHomeActivity = {
   id: string
   event_type: AnalyticsHomeEventType
@@ -55,6 +59,7 @@ export type AnalyticsPlayerSort =
   | 'container_interactions_observed'
   | 'treasure_events_observed'
 
+/** HTTP error used by analytics screens, including the API's authentication hint for 401. */
 export class AnalyticsApiError extends Error {
   constructor(status: number, statusText: string, endpoint: string) {
     const message = status === 401
@@ -64,29 +69,6 @@ export class AnalyticsApiError extends Error {
     super(message)
     this.name = 'AnalyticsApiError'
   }
-}
-
-const apiBaseUrl = (
-  import.meta.env.VITE_API_BASE_URL || 'https://api.fortcards.me/api/v1/'
-).replace(/\/+$/, '')
-
-async function requestJson(endpoint: string): Promise<unknown> {
-  let response: Response
-
-  try {
-    response = await fetch(`${apiBaseUrl}${endpoint}`, {
-      headers: { Accept: 'application/json' },
-    })
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error)
-    throw new Error(`Falha de comunicação com a API em ${endpoint}: ${detail}`)
-  }
-
-  if (!response.ok) {
-    throw new AnalyticsApiError(response.status, response.statusText, endpoint)
-  }
-
-  return response.json()
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -345,19 +327,42 @@ function decodeAnalyticsScreenStatistics(value: unknown): AnalyticsScreenStatist
   }
 }
 
+/**
+ * Retrieves dashboard totals, the observed interaction ranking, and recent activity.
+ *
+ * @param limit Maximum number of recent activity entries to request (1–100).
+ * @returns Validated dashboard analytics.
+ */
 export async function getAnalyticsHome(limit = 5): Promise<AnalyticsHome> {
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
     throw new RangeError('O limite da página inicial deve ser um inteiro entre 1 e 100.')
   }
 
   const params = new URLSearchParams({ limit: String(limit) })
-  return decodeAnalyticsHome(await requestJson(`/analytics/screens/home?${params}`))
+  return decodeAnalyticsHome(await requestJson(
+    `/analytics/screens/home?${params}`,
+    (response) => new AnalyticsApiError(response.status, response.statusText, `/analytics/screens/home?${params}`),
+  ))
 }
 
+/**
+ * Retrieves aggregate match statistics grouped by reported playlist.
+ *
+ * @returns Validated totals and playlist counts.
+ */
 export async function getAnalyticsScreenStatistics(): Promise<AnalyticsScreenStatistics> {
-  return decodeAnalyticsScreenStatistics(await requestJson('/analytics/screens/statistics'))
+  return decodeAnalyticsScreenStatistics(await requestJson(
+    '/analytics/screens/statistics',
+    (response) => new AnalyticsApiError(response.status, response.statusText, '/analytics/screens/statistics'),
+  ))
 }
 
+/**
+ * Retrieves a paginated player list, ranking, or search result using the supplied filters.
+ *
+ * @param options Screen, sort order, page, page size, and optional search term.
+ * @returns Validated totals and player rows for the requested page.
+ */
 export async function getAnalyticsScreenPlayers(options: {
   screen: 'players' | 'ranking' | 'search'
   search?: string
@@ -389,6 +394,9 @@ export async function getAnalyticsScreenPlayers(options: {
   }
 
   return decodeAnalyticsScreenPlayers(
-    await requestJson(`/analytics/screens/${screen}?${params}`),
+    await requestJson(
+      `/analytics/screens/${screen}?${params}`,
+      (response) => new AnalyticsApiError(response.status, response.statusText, `/analytics/screens/${screen}?${params}`),
+    ),
   )
 }

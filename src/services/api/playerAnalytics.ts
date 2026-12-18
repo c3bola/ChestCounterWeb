@@ -1,3 +1,6 @@
+import { requestJson } from './client/apiClient'
+
+/** Aggregated player metrics; nullable values mean the API has no reliable observation. */
 export type PlayerAnalyticsSummary = {
   player_id: number
   epic_id: string | null
@@ -26,7 +29,6 @@ export type PlayerAnalyticsSummary = {
   playlists: PlayerAnalyticsPlaylist[]
   daily_history: PlayerAnalyticsDaily[]
 }
-
 export type PlayerContainerCategory = {
   category: string
   observed_interactions: number
@@ -55,6 +57,7 @@ export type PlayerAnalyticsDaily = {
   treasure_events_observed: number
 }
 
+/** Per-match player record, including whether container data was covered. */
 export type PlayerAnalyticsHistoryItem = {
   match_id: number
   match_player_id: number
@@ -80,6 +83,7 @@ export type PlayerTeammate = {
   last_shared_match_at: string | null
 }
 
+/** A directly attributed observed event; the API does not classify it as a reward. */
 export type PlayerTreasureEvent = {
   id: number
   match_id: number
@@ -93,6 +97,7 @@ export type PlayerTreasureEvent = {
   player_attribution: 'direct'
 }
 
+/** Paginated endpoint response with API-provided page metadata. */
 export type PlayerAnalyticsPage<T> = {
   items: T[]
   page: number
@@ -100,10 +105,6 @@ export type PlayerAnalyticsPage<T> = {
   total: number
   total_pages: number
 }
-
-const apiBaseUrl = (
-  import.meta.env.VITE_API_BASE_URL || 'https://api.fortcards.me/api/v1/'
-).replace(/\/+$/, '')
 
 function record(value: unknown, context: string): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -279,20 +280,6 @@ function decodeTreasure(value: unknown, context: string): PlayerTreasureEvent {
   }
 }
 
-async function requestJson(endpoint: string): Promise<unknown> {
-  let response: Response
-  try {
-    response = await fetch(`${apiBaseUrl}${endpoint}`, { headers: { Accept: 'application/json' } })
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error)
-    throw new Error(`Falha de comunicação com a API em ${endpoint}: ${detail}`)
-  }
-  if (!response.ok) {
-    throw new Error(`Falha HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''} em ${endpoint}.`)
-  }
-  return response.json()
-}
-
 async function requestData(endpoint: string): Promise<unknown> {
   const envelope = record(await requestJson(endpoint), 'response')
   if (envelope.success !== true) {
@@ -317,6 +304,12 @@ function playerPath(playerId: number, section: string, page?: number): string {
   return `/analytics/players/${playerId}/${section}${query ? `?${query}` : ''}`
 }
 
+/**
+ * Retrieves and validates the summary endpoint for one positive player ID.
+ *
+ * @param playerId Positive player identifier used in the endpoint path.
+ * @returns Aggregated player analytics with unavailable metrics represented as null.
+ */
 export async function getPlayerAnalyticsSummary(playerId: number): Promise<PlayerAnalyticsSummary> {
   return decodeSummary(await requestData(playerPath(playerId, 'summary')))
 }
@@ -341,14 +334,35 @@ async function getPlayerAnalyticsPage<T>(
   }
 }
 
+/**
+ * Retrieves one page of match history (10 records per page).
+ *
+ * @param playerId Positive player identifier.
+ * @param page One-based page number.
+ * @returns The requested page and API-provided pagination metadata.
+ */
 export function getPlayerAnalyticsHistory(playerId: number, page: number) {
   return getPlayerAnalyticsPage(playerId, 'history', page, decodeHistoryItem)
 }
 
+/**
+ * Retrieves one page of teammates inferred from shared recorded matches.
+ *
+ * @param playerId Positive player identifier.
+ * @param page One-based page number.
+ * @returns The requested page and API-provided pagination metadata.
+ */
 export function getPlayerAnalyticsTeammates(playerId: number, page: number) {
   return getPlayerAnalyticsPage(playerId, 'teammates', page, decodeTeammate)
 }
 
+/**
+ * Retrieves directly attributed treasure events without inferring reward classifications.
+ *
+ * @param playerId Positive player identifier.
+ * @param page One-based page number.
+ * @returns The requested page and API-provided pagination metadata.
+ */
 export function getPlayerAnalyticsTreasures(playerId: number, page: number) {
   return getPlayerAnalyticsPage(playerId, 'treasures', page, decodeTreasure)
 }

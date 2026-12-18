@@ -1,5 +1,6 @@
 import { assets } from '../../constants/assets'
 
+/** Outfit data used by the player avatar and cached player assignment. */
 export type PlayerSkin = {
   id: string
   name: string
@@ -59,6 +60,7 @@ function saveAssignment(playerId: number, skinId: string): void {
   }
 }
 
+/** Loads the public catalog bundled under public/assets/data and indexes valid outfit images. */
 async function loadCosmeticsCatalog(): Promise<CosmeticsCatalog> {
   const response = await fetch(assets.cosmeticsCatalog)
   if (!response.ok) {
@@ -101,6 +103,7 @@ function getCosmeticsCatalog(): Promise<CosmeticsCatalog> {
   return catalogPromise
 }
 
+/** Resolves a requested, saved, or fallback outfit while persisting the player's assignment. */
 export async function resolvePlayerSkin(playerId: number, preferredSkinId?: string | null): Promise<PlayerSkin> {
   if (!Number.isSafeInteger(playerId) || playerId <= 0) {
     throw new RangeError('O identificador do jogador precisa ser um inteiro positivo.')

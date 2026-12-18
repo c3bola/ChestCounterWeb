@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type { AnalyticsPlayerSort } from '../../../services/api/analytics'
 import { useAnalyticsScreenPlayers } from '../../../services/queries/analyticsScreens'
@@ -25,19 +25,28 @@ function isPlayerSort(value: string | null): value is AnalyticsPlayerSort {
 }
 
 export function RankingPage() {
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const search = params.get('search') ?? ''
   const sortParam = params.get('sort')
   const sort: AnalyticsPlayerSort = isPlayerSort(sortParam) ? sortParam : 'container_interactions_observed'
   const page = Math.min(1_000_000, Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1))
+
+  return <RankingPageContent key={JSON.stringify([search, sort])} search={search} sort={sort} page={page} />
+}
+
+function RankingPageContent({
+  search,
+  sort,
+  page,
+}: {
+  search: string
+  sort: AnalyticsPlayerSort
+  page: number
+}) {
+  const [params, setParams] = useSearchParams()
   const [draftQuery, setDraftQuery] = useState(search)
   const [draftSort, setDraftSort] = useState(sort)
   const ranking = useAnalyticsScreenPlayers({ screen: 'ranking', search, sort, page })
-
-  useEffect(() => {
-    setDraftQuery(search)
-    setDraftSort(sort)
-  }, [search, sort])
 
   function applyFilters() {
     const next = new URLSearchParams(params)

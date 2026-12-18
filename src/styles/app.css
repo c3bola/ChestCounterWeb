@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. CONTAINERS E LAYOUT GERAL
+   1. CONTAINERS AND GENERAL LAYOUT
    ========================================================================== */
 .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .dashboard .container { width: min(1084px, calc(100% - 48px)); }
@@ -10,7 +10,7 @@
 .dashboard-content { padding-bottom: 8px; }
 
 /* ==========================================================================
-   2. CABEÇALHO (HEADER) E NAVEGAÇÃO
+   2. HEADER AND NAVIGATION
    ========================================================================== */
 .site-header { position: relative; z-index: 5; background: #041f3d; color: white; box-shadow: 0 3px 8px #00172c40; }
 body:has(.dashboard) .site-header { height: 56px; }
@@ -25,12 +25,12 @@ body:has(.dashboard) .header-inner { width: min(1120px, calc(100% - 48px)); heig
   border-left: 1px solid #b8cad5; 
   padding-left: 16px; 
   font-size: 19px; 
-  font-weight: 700; /* Reduzido de 900 para não distorcer/borrar */
+  font-weight: 700; /* Reduced from 900 to prevent text distortion and blur. */
   letter-spacing: -.5px; 
-  -webkit-font-smoothing: antialiased; /* Garante bordas mais limpas */
+  -webkit-font-smoothing: antialiased; /* Keeps text edges crisp. */
 }
 body:has(.dashboard) .site-header .brand { gap: 10px; transform: translateX(8px); }
-/* O logo grande que sobrepõe o banner, sem alterar a fonte do menu */
+/* Enlarge the logo over the banner without changing the navigation font. */
 body:has(.dashboard) .site-header .brand-logo { 
   width: 140px; 
   transform: translateY(35px); 
@@ -38,33 +38,33 @@ body:has(.dashboard) .site-header .brand-logo {
   z-index: 20; 
   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); 
 }
-/* NAVEGAÇÃO */
-.main-nav { display: flex; align-items: center; align-self: stretch; gap: 32px; } /* Gap aumentado */
+/* Navigation */
+.main-nav { display: flex; align-items: center; align-self: stretch; gap: 32px; } /* Increased gap. */
 body:has(.dashboard) .main-nav { gap: 28px; }
 .main-nav { display: flex; align-items: center; align-self: stretch; gap: 25px; }
 body:has(.dashboard) .main-nav { gap: 18px; }
 
-/* Mantém a fonte padrão para os links, apenas ajusta tamanho e espaçamento */
+/* Keep the body font for links while adjusting their size and spacing. */
 .main-nav a { 
   position: relative; 
   display: flex; 
   align-items: center; 
   gap: 7px; 
   text-decoration: none; 
-  font-family: var(--font-body); /* Fonte padrão */
+  font-family: var(--font-body); /* Body font. */
   font-size: 15px; 
   font-weight: 800; 
   white-space: nowrap; 
 }.main-nav a:not(.community-link):hover, .main-nav a.active { color: var(--gold); }
 
-/* Linha amarela do link ativo mais espaçada */
+/* Add breathing room around the active-link underline. */
 .main-nav a.active::after { 
   position: absolute; 
   content: ''; 
   height: 4px; 
   background: var(--gold); 
   border-radius: 4px; 
-  bottom: -10px; /* Desce a linha para não colar no texto */
+  bottom: -10px; /* Move the underline away from the text. */
   left: -4px; 
   right: -4px; 
 }
@@ -74,7 +74,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .main-nav .community-link { 
   border: 1.5px solid white; 
   border-radius: var(--radius-pill); 
-  padding: 9px 16px; /* Botão ligeiramente mais largo */
+  padding: 9px 16px; /* Slightly wider button. */
   font-size: 14px; 
   margin-left: 12px;
   transition: background 0.2s, color 0.2s;
@@ -83,14 +83,14 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .menu-toggle { display: none; background: none; color: white; border: 0; padding: 8px; cursor: pointer; }
 
 /* ==========================================================================
-   3. SEÇÃO HERO (DESTAQUE TOPO DASHBOARD)
+   3. DASHBOARD HERO SECTION
    ========================================================================== */
 .hero { 
   position: relative; 
   isolation: isolate; 
   overflow: hidden; 
   min-height: 340px; 
-  /* 1. Removida a cor sólida para não bloquear o fundo */
+  /* Keep the background transparent so the image remains visible. */
   background-color: transparent; 
   background-repeat: no-repeat; 
   background-position: 29vw top;
@@ -100,7 +100,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .hero-paper { 
   position: absolute; z-index: 0; top: 0; left: 0; width: 54%; height: 100%; 
   object-fit: cover; object-position: left center; pointer-events: none; 
-  opacity: 0.4; /* Reduzido drasticamente de 0.9 para 0.4 */
+  opacity: 0.4; /* Lower opacity softens the paper texture. */
   mask-image: linear-gradient(90deg, #000 65%, transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, #000 65%, transparent 100%); 
 }
@@ -120,20 +120,20 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .primary-button { width: fit-content; display: inline-flex; align-items: center; gap: 12px; color: #071d3b; background: linear-gradient(#ffd53c, #ffae00); padding: 12px 21px; border-radius: 10px; text-decoration: none; font-weight: 900; box-shadow: 0 4px 0 #c78500, 0 6px 10px #97651950; transition: transform .2s; }
 .primary-button:hover { transform: translateY(-2px); }
 
-/* 2. Novo ::after - Aplica a textura do mapa no topo da imagem, misturando com o site */
+/* Overlay the shared map texture on the hero and blend it into the page. */
 .hero::after { 
   position: absolute; 
   z-index: 1; 
   inset: 0; 
   content: ''; 
   pointer-events: none; 
-  /* Puxa a textura do mapa global */
+  /* Reuse the page-wide map texture. */
   background-image: url('/assets/image/background.webp');
   background-repeat: repeat;
   background-size: 768px 512px;
-  /* Alinha a textura com o body (compensando exatamente os 56px da altura do cabeçalho) */
+  /* Align the texture with the body background below the 56px header. */
   background-position: center -56px; 
-  /* Faz a textura desaparecer da esquerda para a direita para revelar a imagem do Luffy */
+  /* Fade the texture from left to right to reveal the background artwork. */
   mask-image: linear-gradient(90deg, black 0%, black 27%, transparent 56%);
   -webkit-mask-image: linear-gradient(90deg, black 0%, black 27%, transparent 56%);
 }
@@ -174,7 +174,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .page-hero-copy p { max-width: 430px; margin-top: 12px; font-size: 15px; line-height: 1.35; font-weight: 700; }
 
 /* ==========================================================================
-   4. ATALHOS (CARDS DE ACESSO RÁPIDO)
+   4. QUICK ACCESS CARDS
    ========================================================================== */
 .shortcuts { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -2px; }
 .card { background: #fffaf1ed; border: 1px solid #fffdf6; border-radius: var(--radius-card); box-shadow: var(--shadow); }
@@ -191,13 +191,13 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .shortcut-arrow { margin-left: auto; }
 
 /* ==========================================================================
-   5. BARRA DE ESTATÍSTICAS GLOBAIS (FAIXA AZUL)
+   5. GLOBAL STATISTICS BAND
    ========================================================================== */
 .stats { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, 1fr); width: min(1116px, calc(100% - 32px)); margin: 12px auto 0; padding: 20px 10px; color: white; }
 .dashboard .stats { width: min(1116px, calc(100% - 32px)); }
 .stats::before { content: ''; position: absolute; z-index: -2; inset: 0; background: var(--navy); }
 
-/* Máscara pincelada para a barra azul */
+/* Brush-shaped mask for the blue statistics band. */
 .stats::before, .stats-brush { clip-path: polygon(3% 6%, 12% 3%, 10% 6%, 30% 2%, 55% 5%, 77% 2%, 96% 6%, 94% 10%, 99% 15%, 97% 21%, 100% 29%, 98% 43%, 100% 57%, 97% 76%, 99% 82%, 95% 94%, 72% 97%, 50% 95%, 30% 98%, 7% 94%, 9% 91%, 2% 91%, 4% 84%, 0 81%, 2% 64%, 0 56%, 2% 38%, 0 33%, 3% 19%, 1% 16%); }
 .stats-brush { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 
@@ -213,7 +213,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .coin { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 4px ridge #ffdf57; border-radius: 50%; background: linear-gradient(135deg, #ffdc2e, #f49500); color: #fff283; font: italic 900 30px/1 Arial, sans-serif; text-shadow: 2px 2px #b96c00; box-shadow: 0 2px 4px #4c280785; }
 
 /* ==========================================================================
-   6. PAINÉIS DO DASHBOARD (RANKING, HALL DA FAMA, ATIVIDADE)
+   6. DASHBOARD PANELS (RANKING, HALL OF FAME, ACTIVITY)
    ========================================================================== */
 .ranking-grid { display: grid; grid-template-columns: 1.03fr 1fr; gap: 16px; }
 .panel { padding: 14px 22px; min-width: 0; scroll-margin-top: 18px; }
@@ -231,7 +231,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .rank-2 { background: #c6d5e0; }
 .rank-3 { background: #ef9b55; }
 
-/* Avatares dos jogadores */
+/* Player avatars */
 .avatar { flex: 0 0 34px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #fff; outline: 2px solid #d6a839; border-radius: 50%; color: white; font-size: 10px; font-weight: 900; text-shadow: 0 1px 2px #0006; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; transform: scale(2); transform-origin: 50% 30%; }
 .avatar.coral img, .avatar.yellow img { object-position: 45% center; }
@@ -250,7 +250,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .player-score { white-space: nowrap; font-size: 14px; }
 .row-chest { width: 29px; }
 
-/* Hall da Fama */
+/* Hall of Fame */
 .hall-heading { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .hall-heading > svg { color: #c48217; }
 .hall-heading p { font-size: 12px; margin-top: 3px; }
@@ -268,7 +268,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .crown-2 { color: #a4b9c3; }
 .crown-3 { color: #dc7f2a; }
 
-/* Atividade Recente */
+/* Recent activity */
 .activity { position: relative; z-index: 2; margin-top: 16px; padding-block: 10px; }
 .activity .section-title h2 svg { color: #113f84; }
 .activity-list li { min-height: 32px; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid #ded5c9; font-size: 13px; }
@@ -279,13 +279,13 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .activity-coin { width: 28px; height: 28px; border-width: 2px; font-size: 17px; }
 .activity-gem { color: #ac35e4; stroke: #d878ff; }
 
-/* Classes utilitárias de texto */
+/* Text utility classes */
 .text-gold { color: #c57d00; }
 .text-purple { color: #7824d5; }
 .sample-note { text-align: right; color: #735a3d; font-size: 11px; margin: 2px 3px; }
 
 /* ==========================================================================
-   7. RODAPÉ (FOOTER)
+   7. FOOTER
    ========================================================================== */
 .site-footer {
   position: relative;
@@ -368,7 +368,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .footer-bottom span:last-child { display: flex; align-items: center; gap: 7px; }
 
 /* ==========================================================================
-   8. PÁGINAS AUXILIARES E ESTADOS VAZIOS
+   8. PLACEHOLDER PAGES AND EMPTY STATES
    ========================================================================== */
 .placeholder-page { min-height: 480px; padding: 70px 0 110px; background-color: #f5dfbd; background-size: auto; background-repeat: repeat; }
 .empty-state { padding: 32px; }
@@ -376,7 +376,7 @@ body:has(.dashboard) .main-nav { gap: 18px; }
 .empty-state p { margin-top: 12px; }
 
 /* ==========================================================================
-   9. MEDIA QUERIES (RESPONSIVIDADE AJUSTADA)
+   9. RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1050px) {
   .main-nav { gap: 15px; }
@@ -842,6 +842,9 @@ img, table, input, select { max-width: 100%; }
 .profile-category-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #087cce, #12b9da); }
 .profile-category-list small { display: block; margin-top: 4px; color: #72573a; font-size: 10px; }
 .profile-table-wrap { width: 100%; overflow-x: auto; }
+.profile-table-wrap[tabindex="0"] { overscroll-behavior-x: contain; scrollbar-width: thin; }
+.profile-table-wrap[tabindex="0"]:focus-visible { outline: 3px solid #21b7eb; outline-offset: 3px; }
+.profile-table-scroll-hint { display: none; }
 .profile-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
 .profile-table th, .profile-table td { min-width: 90px; padding: 11px 9px; border-bottom: 1px solid #e5dbce; white-space: nowrap; }
 .profile-table thead th { color: #72573a; font-size: 10px; text-transform: uppercase; }
@@ -851,8 +854,8 @@ img, table, input, select { max-width: 100%; }
 .profile-teammates li { display: grid; grid-template-columns: 24px minmax(100px, 1fr) auto auto; align-items: center; gap: 10px; min-height: 58px; border-bottom: 1px solid #e5dbce; }
 .profile-teammates li > svg { color: #087cce; }
 .profile-teammates li > div { display: grid; gap: 3px; min-width: 0; }
-.profile-teammates li strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; }
-.profile-teammates li small, .profile-teammates li > span { color: #72573a; font-size: 10px; }
+.profile-teammates li strong { min-width: 0; overflow: hidden; font-size: 13px; text-overflow: ellipsis; }
+.profile-teammates li small, .profile-teammates li > span:not(.player-skin-avatar) { color: #72573a; font-size: 10px; }
 .profile-teammates li > a { color: var(--navy); font-size: 11px; font-weight: 800; white-space: nowrap; }
 .profile-unclassified { display: inline-block; padding: 4px 7px; border-radius: 99px; color: #6b4d18; background: #f7e3b2; font-size: 10px; font-weight: 800; }
 .profile-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 14px; font-size: 12px; }
@@ -893,6 +896,9 @@ img, table, input, select { max-width: 100%; }
 .profile-classification-note, .profile-table-note { margin-top: 7px; color: #7a5a2e; font-size: 11px; line-height: 1.4; }
 .profile-category-list li > div:first-child { align-items: center; }
 .profile-category-list li > div:first-child > span:first-child { overflow-wrap: anywhere; }
+.playlist-chart li > div { align-items: baseline; }
+.playlist-chart li > div > span { min-width: 0; overflow-wrap: anywhere; }
+.playlist-chart li > div > strong { flex: 0 0 auto; }
 .profile-table-wrap { border-radius: 8px; }
 .profile-table { min-width: 560px; }
 .profile-table thead th { padding-top: 12px; padding-bottom: 10px; border-bottom: 2px solid #d5c8b7; color: #264968; }
@@ -994,7 +1000,7 @@ img, table, input, select { max-width: 100%; }
 }
 
 /* ==========================================================================
-   8. PÁGINAS AUXILIARES E ESTADOS VAZIOS
+   8. PLACEHOLDER PAGES AND EMPTY STATES
    ========================================================================== */
 .placeholder-page { min-height: 480px; padding: 70px 0 110px; background-color: #f5dfbd; background-size: auto; background-repeat: repeat; }
 .empty-state { padding: 32px; }
@@ -1002,7 +1008,7 @@ img, table, input, select { max-width: 100%; }
 .empty-state p { margin-top: 12px; }
 
 /* ==========================================================================
-   9. MEDIA QUERIES (RESPONSIVIDADE)
+   9. RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1050px) {
   .main-nav { gap: 15px; }
@@ -1108,7 +1114,7 @@ img, table, input, select { max-width: 100%; }
 }
 
 /* ==========================================================================
-   10. ACESSIBILIDADE E ANIMAÇÕES REDUZIDAS
+   10. ACCESSIBILITY AND REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1162,4 +1168,78 @@ img, table, input, select { max-width: 100%; }
   .footer-social li a { min-height: 48px; justify-content: center; white-space: normal; }
   .footer-logo { width: 80px; }
   .footer-intro { align-items: flex-start; }
+}
+
+.menu-backdrop { display: none; }
+
+@media (max-width: 1100px) {
+  .site-header:has(.menu-backdrop) .header-inner { position: relative; z-index: 6; }
+  .site-header:has(.menu-backdrop) .main-nav { z-index: 7; }
+  .menu-backdrop {
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    background: #00172c80;
+    cursor: default;
+  }
+  body:has(.menu-backdrop) { overflow: hidden; }
+}
+
+@media (max-width: 800px) {
+  .profile-table-scroll-hint { display: block; margin: 10px 0 5px; color: #72573a; font-size: 12px; }
+}
+
+@media (max-width: 520px) {
+  .profile-teammates { gap: 7px; }
+  .profile-teammates li {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: "avatar name profile" "avatar matches profile";
+    gap: 3px 9px;
+    min-height: 64px;
+    padding: 9px 10px;
+    border: 1px solid #e6d9c8;
+    border-radius: 13px;
+    background: #fffaf1ed;
+    box-shadow: 0 3px 10px #3a2a170d;
+  }
+  .profile-teammates li > .player-skin-avatar { grid-area: avatar; justify-self: start; flex-shrink: 0; }
+  .profile-teammates li > div { grid-area: name; }
+  .profile-teammates li strong { white-space: nowrap; }
+  .profile-teammates li > span:not(.player-skin-avatar) { grid-area: matches; }
+  .profile-teammates li > a { grid-area: profile; align-self: center; }
+
+  .player-results-list .player-row {
+    grid-template-columns: 24px 32px minmax(0, 1fr) minmax(52px, .7fr) minmax(64px, auto);
+    grid-template-areas: "position avatar name name profile" "position interactions interactions treasures matches";
+    align-items: center;
+    gap: 6px 4px;
+  }
+  .player-results-list .player-position { grid-area: position; }
+  .player-results-list .player-skin-avatar { grid-area: avatar; }
+  .player-results-list .player-name {
+    grid-area: name;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .player-results-list .metric-interactions { grid-area: interactions; min-width: 0; }
+  .player-results-list .metric-treasures { grid-area: treasures; display: inline-flex; min-width: 0; }
+  .player-results-list .metric-matches { grid-area: matches; display: inline-flex; min-width: 0; }
+  .player-results-list .player-result-metric { gap: 3px; font-size: clamp(9px, 2.8vw, 11px); }
+  .player-results-list .player-result-metric svg { width: 16px; height: 16px; }
+  .player-results-list .profile-link {
+    grid-area: profile;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: stretch;
+    min-height: 36px;
+    padding: 5px 4px;
+    font-size: 10px;
+  }
 }

@@ -6,6 +6,7 @@ import {
   getPlayerAnalyticsTreasures,
 } from '../api/playerAnalytics'
 
+/** Loads cached summary data and stays disabled until a positive player ID is available. */
 export function usePlayerAnalyticsSummary(playerId: number) {
   return useQuery({
     queryKey: ['analytics', 'player', playerId, 'summary'],
@@ -16,6 +17,7 @@ export function usePlayerAnalyticsSummary(playerId: number) {
   })
 }
 
+/** Loads one history page and keeps existing rows visible during pagination. */
 export function usePlayerAnalyticsHistory(playerId: number, page: number) {
   return useQuery({
     queryKey: ['analytics', 'player', playerId, 'history', page],
@@ -27,6 +29,7 @@ export function usePlayerAnalyticsHistory(playerId: number, page: number) {
   })
 }
 
+/** Loads one teammate page and keeps existing rows visible during pagination. */
 export function usePlayerAnalyticsTeammates(playerId: number, page: number) {
   return useQuery({
     queryKey: ['analytics', 'player', playerId, 'teammates', page],
@@ -38,6 +41,7 @@ export function usePlayerAnalyticsTeammates(playerId: number, page: number) {
   })
 }
 
+/** Loads one treasure-event page and keeps existing rows visible during pagination. */
 export function usePlayerAnalyticsTreasures(playerId: number, page: number) {
   return useQuery({
     queryKey: ['analytics', 'player', playerId, 'treasures', page],

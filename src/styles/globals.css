@@ -22,7 +22,7 @@ html { scroll-behavior: smooth; }
 body { 
   margin: 0; 
   min-width: 320px; 
-  /* Adiciona a textura de mapa na página inteira */
+  /* Repeat the map texture across the full page background. */
   background-color: #f5dfbd;
   background-image: url('/assets/image/background.webp');
   background-repeat: repeat;
